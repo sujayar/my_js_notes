@@ -1,0 +1,247 @@
+<!--till video #47: jQuery DOM manipulations part 4-->
+<html>
+    <head>
+        <!--Adding a css file-->
+        <link rel="stylesheet" href="../css/telusko4.css">
+    </head>
+    <body>
+        <!--fade in and out-->
+        <h3 id="heading1">Setting up jQuery</h3>
+        <button onclick="fn1()" id="btn1">Click Me</button>
+
+        <!--Selectors-1: by id, tag name and class name-->
+        <!--jQuery selectors allow you to select and manipulate HTML element(s).
+        jQuery selectors are used to "find" (or select) HTML elements based on their name, id, class,
+        types, attributes, values of attributes and much more. It's based on the existing CSS selector,
+        and in addition, it has some own custom selectors.-->
+        <br/>
+        <h2 class="myheading" id="firstH2">Selectors up jQuery</h2>
+        <h2 class="myheading">Selectors up jQuery</h2>
+        <h2>Selectors up jQuery</h2>
+        <div class="myheading">
+            <p>This is para.</p>
+        </div>
+        <button onclick="fn2()" id="btn2">Click Me</button><br/>
+
+        <!--Selectors-2: learnt css for div, multiple parameters and parent tag-->
+        <!--Events-1: Replacing 'onclick' with jQuery event-->
+        <!--Events-2: learnt dblclick, mouseenter, mouseleave and hover events-->
+        <!--Learn more jQuery events from https://www.w3schools.com/jquery/jquery_events.asp-->
+        <p>This is a para outside div</p>
+        <div id="firstdiv" class="mydivs">
+            <p>This is first para in first division.</p>
+            <p>This is second para in first division.</p>
+        </div>
+        <div id="seconddiv" class="mydivs">
+            <p>This is third para in second division.</p>
+        </div>
+        <div id="thirddiv" class="mydivs">
+            <ul>
+                <li>Item-1</li><li>Item-2</li><li>Item-3</li><li>Item-4</li>
+            </ul>
+        </div>
+        <button onclick="fn3()" id="btn3">Click Me</button> <!--Button for selectors-2-->
+        <br/><br/><button id="btn4">Click Me</button> <!--Button for events-1-->
+        <br/><br/><button id="btn5">Hover over me</button>
+
+        <!--jQuery animate effect-->
+        <div id="cube" class="mycube">
+            <p>CUBE</p>
+        </div>
+        <button id="btn6">Animate</button>
+
+        <!--Call back and chaining-->
+        <br/><br/><br/><br/><br/><br/>
+        <p id="p1">hola</p>
+        <p id="p2">espanol</p>
+        <button id="btn7">Callback</button>
+        <button id="btn8">Chaining</button>
+
+        <!--jQuery DOM manipulations-1 & 2-->
+        <!--text(), html(), attr() and css() methods-->
+        <div id="div1" class="mydiv">
+            <p id="p3">This is a <b>paragraph</b> inside div.</p>
+        </div>
+        <button id="btn9">Click Me</button>
+
+        <!--jQuery DOM manipulations-3-->
+        <!--append(), prepend(), after(), before()-->
+        <br/><br/>
+        <div id="div3" class="ourdiv">
+            <p>This is <b>first</b> para in <i>first</i> div.</p>
+        </div>
+        <button id="btn10">Append</button>
+        <button id="btn11">After</button>
+        <button id="btn12">Prepend</button>
+        <button id="btn13">Before</button>
+        <button id="btn14">Remove</button>
+        <button id="btn15">Empty</button>
+        <p>Refresh before and after clicking Remove & Empty.</p>
+
+        <!--jQuery DOM manipulations-4-->
+        <!--addClass(), removeClass(), toggleClass(), css()-->
+        <div id="div4" class="divs">
+            <p id="p4" class="p4class" value="hello world">This if first <b>para</b> in <i>first</i> div.</p>
+        </div>
+        <div id="div5">
+            <p id="p5" class="p5class" value="hello world">This is first <b>para</b> in <i>second</i> div.</p>
+        </div>
+        <button id="btn16">Add Class</button>
+        <button id="btn17">Remove Class</button>
+        <button id="btn18">Toggle Class</button>
+        <!--css() done already-->
+    </body>
+
+    <script src="../jquery/jquery.js"></script> <!--Another way to include is CDN. Where the code is in a server.
+    You just paste the link of that in src. You'll find that link at jquery.com. In real life applications,
+    CDN is preferred as it's faster.-->
+
+    <script> //should be below the jquery script.
+    /*Syntax summary:
+    1. All of jQuery code is inside: $(document).ready(function(){...jQuery code here...});
+    2. Adding action to selectors: $(selector).action();
+    3. Adding function to button: M-1: $(button selector).click(function(){...define function here...}); This is an anonymous function without name.
+                                  M-2: $(button selector).click(function_name)
+                                  Like click, there's dblclick, mouseentr, mouseleave, hover, etc.
+    4. animate(): $(selector).animate({ properties }, duration, easing, callback);
+    5. text(): var txt = $(selector).text(); Read content of element
+               $(selector).text("..new text.."); same for .html(). Change content of element: 
+    6. attr(): $(selector).attr("attributeName"); To get attribute value
+               $(selector).attr("attributeName", "value"); To set attribute value
+               $(selector).attr({"attribute1": "value1", "attribute2": "value2"}); Multiple attributes
+                 Similar to .attr() is .css(). .attr() is used for HTML attributes. .css() is used for css style properties.
+    7. css():  $(selector).css("propertyName"); Get the value of a CSS property
+               $(selector).css("propertyName", "value"); Set a single CSS property
+               $(selector).css({"property1": "value1", "property2": "value2"}); Set multiple CSS properties
+    8. append(): $(selector).append(content); Inserts content inside the selected element, at the end. content can be a string, html or any existing element.
+    9. after(): $(selector).after(content); Inserts content outside the selected element, after it.
+    10. prepend(): $(selector).prepend(content); Inserts content inside the selected element, at the start.
+    11. before(): $(selector).before(content); Inserts content outside the selected element, before it.
+    12. remove(): $(selector).remove(); Removes the selected element itself along with its content from the DOM.
+    13. empty(): $(selector).empty(); Removes only the inner content of the selected element. The element itself stays in the DOM.
+    14. addClass(): $("selector").addClass("class1 class2"); Adds one or more classes to selected elements.
+    15. removeClass(): $("selector").removeClass("class1 class2"); Removes one or more classes from selected elements.
+    26. toggleClass(): $("selector").toggleClass("class1 class2"); Adds the class if it's not there; removes it if it is.
+    */
+
+    $(document).ready(function(){ // Ensures the jQuery code runs only after the HTML document is fully loaded. Similar to window.onload=function(){....}
+    //Why is document not in double quotes? $(document): Passes a JS object directly, $("h2"): Passes a selector string to find elements
+        function fn1(){
+            $("#heading1").fadeToggle(2000); //similar to getElementById
+            //works without any parameter as well. Default speed is 400 ms
+            //syntax: $(selector).fadeToggle(speed, callback); callback=function to call after.
+        }
+        function fn2(){
+            $("h2").fadeToggle(); //similar to getElementByTagName
+            //$(".myheading").fadeToggle(); //similar to getElementByClassName
+        }
+        function fn3(){
+            //$("#firstdiv,#seconddiv,li").fadeToggle(1000); //You can pass multiple things
+            //$("div>p").fadeToggle(1000); //To fade only the p tags which are inside a div tag. It works even if '>' is replaced by space.
+            //$("p:first").fadeToggle(1000); //To fade only the first para in the whole page.
+            //$("li:even").fadeToggle(1000); //To fade only the odd numbered items. NOTE: numbering starts from 0. Zero is even.     
+        }
+        //In jQuery, you don't have to add onlick in html. You can directly access the button and add an event to it.
+        //Before, you used to give ids to buttons but never used them. You use it here.
+
+        /*$("#btn4").click(fn4);
+        function fn4(){
+            $("#firstdiv").fadeToggle();
+        }*/
+        $("#btn4").dblclick(fn4); //double click. Single click code is given above.
+        function fn4(){
+            $("#firstdiv").fadeToggle();
+        }
+        //Mouseenter and mouseleave
+        $("#btn5").mouseenter(fn5);
+        $("#btn5").mouseleave(fn6);
+        //Instead of mouseenter and mouseleave, you can use hover. $("#btn5").hover(fn5,fn6);
+        function fn5(){
+            $("#seconddiv").fadeOut();
+        }
+        function fn6(){
+            $("#seconddiv").fadeIn();
+        }
+        $("#btn6").click(function(){
+            /*syntax: $(selector).animate({ properties }, duration, easing, callback); props=CSS pops that you wanna animate, duration: in ms. You can also say "fast" or "slow",
+            easing: how the speed changes during the animation. eg: linear: constant speed, swing: starts slow, speeds up, slows down.*/
+            $("#cube").animate({left:"150px", opacity:"1", width:"100px", height:"100px"},1000) //Move 150px from left
+        })
+        $("#btn7").click(function(){
+            $("#p1").slideToggle(3000,fn7);
+        })
+         //fn7 is the callback function. If you want alert only after the p1 fully faded, you should use call back. Otherwise, alert will come before it fades.
+        function fn7(){
+            alert("Hola faded.");
+        }
+        //Chaining:
+        $("#btn8").click(function(){
+            $("#p2").slideUp(2000).slideDown(2000).fadeOut(2000).fadeIn(1000);
+        })
+    //.text(), .html(), .attr(), .css()
+        $("#btn9").click(function(){
+        //.text() and .html()
+            /*$("#p3").text("<b>Hello World!</b>") //changing the text
+            var txt=$("#p3").text(); //fetching the text
+            alert(txt);*/
+        //.html()
+            /*difference between .text() and .html()
+            .text() sets or gets only plain text excluding any html tags, .html() sets or gets HTML content (tags + text).
+            In above code, change .text() to .html() to see difference.*/
+        //.attr()
+            /*$("#div1").attr({"id":"div2", "class":"yourdiv"}); //Changing attributes
+            alert($("#div2").attr("class")); //fetching value of an attribute*/
+        //.css()
+            $("#p3").css({"color":"blue", "border":"2px solid maroon"}); //Setting or changing css props.
+            alert($("#p3").css("font-family")); //fetching css prop values
+        })
+        //.append()
+        $("#btn10").click(function(){
+            $("#div3").append("Appended")
+        })
+        //.after()
+        $("#btn11").click(function(){
+            $("#div3").after("After")
+        })
+        //.prepend()
+        $("#btn12").click(function(){
+            $("#div3").prepend("Prepend")
+        })
+        //.before()
+        $("#btn13").click(function(){
+            $("#div3").before("Prepend")
+        })
+        //.remove(): click after refreshing page
+        $("#btn14").click(function(){
+            $("#div3").remove()
+            //$("div").remove("#div3,#div1") //also works. Works for classes as well in place of ids.
+        })
+        //.empty(): click after refreshing
+        $("#btn15").click(function(){
+            $("#div3").empty()
+        })
+        //.addClass()
+        /*Say, you have different classes created in CSS like highlight, bold, italics, etc, you can assign them to a group of elements by adding it
+        in their class name.
+        Example: html: <p class="note">This is a note.</p>
+        css: .highlight {background-color: yellow;}
+        if you do: $("p").addClass("highlight");
+        you get: html: <p class="note highlight">This is a note.</p>*/
+        $("#btn16").click(function(){
+            $("#div4").addClass("border-2 bold");
+            alert($("#div4").attr("class"));
+        })
+        //addClass(): Right after addClass(), click removeClass() button
+        $("#btn17").click(function(){
+            $("#div4").removeClass("border-2 bold");
+            alert($("#div4").attr("class"));
+        })
+        //toggleClass()
+        $("#btn18").click(function(){
+            $("#div4").toggleClass("border-2 bold");
+            alert($("#div4").attr("class"));
+        })
+        //css(). Done already
+    })
+    </script>
+</html>

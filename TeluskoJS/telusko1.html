@@ -1,0 +1,389 @@
+<!--;
+Till video #18: JS objects
+
+What is DOM?
+DOM (Document Object Model): When you open an HTML file in browser, it reads the code and
+converts it into a structured format (model) called DOM. DOM has a hierarchy.
+Document (root) > html,head,body > h1,p (nodes)
+JS uses DOM methods to make changes to the nodes.
+
+What is an object?
+It is something which has an attribute and a method/function which can operate
+on that attribute.
+
+Where to include js code in html?
+You can include js code part (from <script> to </script>) anywhere. Inside head, inside body
+or even outisde body or outside html.
+BUT, if the JS code is long, it is included at the bottom (outside html tag). Browser reads the
+HTML code from top to bottom. THe browser reads a line, and shows it on the screen one by one
+(known as RENDERING).
+When it sees script tag, it'll stop this. So, there's a pause in display for the user.
+So, it's always good to use script tag at the very bottom so that it loads after the body tag.
+
+Only 1 script tag?
+You can either include JS code inside script tag of HTML or you can save the JS code in
+a .js file. You can have multiple script tags. It will run in order from top to bottom.
+
+Are semicolons required in JS?
+JS has a feature called Automatic Semicolon Insertion (ASI).
+If you forget to put a semicolon (;), JavaScript tries to guess where it should go.
+And sometimes, it guesses wrong. So, it's always a good practice to use semi-colons.
+
+What is block scope & function scope?
+A block is anything written between curly braces {}.
+If a variable only exists inside the block where it is declared, it's called "block-scoped".
+A function is anything written inside function keyword with curly braces {}.
+If a variable only exists inside the function where it is declared, it's called "function-scoped".
+
+What are the ways to declare a variable in JS?
+1. var: function-scoped, can be redeclared, can be reassigned
+2. let: block-scoped, cannot be redeclared, can be reassigned
+3. const: block-scoped, cannot be redeclared, cannot be reassigned
+Avoid var. Use let for variables and const for constants.
+
+Typing System:
+    Loosely/Weakly vs Strongly typed: How strictly the types are enforced
+        Loosely: You can assign any type of value to a variable.
+                 Allows mixing types easily (like adding string + number). It basically guesses
+                 our purpose and auto converts.
+                 eg: JS, PHP
+        Strongly: You can't.
+                 Strict rules — can't mix types without conversion.
+                 eg: Python, Java, C, C++
+    Statically vs Dynamically typed: When does type checking happen
+        Statically: The type of a variable is decided at compile time.
+                 You must declare the type before using the variable.
+                 Type errors are caught before running the code.
+        Dynamically: The type of a variable is decided at runtime.
+                 You don’t declare a type. The type is guessed when the code runs.
+                 Errors show up while the code is running.
+JS is LOOSELY and DYNAMICALLY typed programming langauge.
+
+Wait, wth is compile time and run time?
+Compile time: Phase before a program runs.
+    Converts source code to machine/intermediate code
+    Errors detected here: syntax errors, type errors, undeclared variables, etc.
+Runtime: Phase where program is running.
+    Executing already compiled/interpreted code.
+    Errors detected here: logical errors, division by zero, null reference, dynamic type errors, etc.
+
+JS is a scripting language.
+A scripting language is a programming language used to automate tasks inside another program.
+It is usually interpreted and doesn't require compiling beforehand.
+eg: JS, Python, PHP, Shell, Lua
+
+What is Client-Side scripting?
+Client-side scripting refers to scripts that run in the user’s browser, not on the server.
+Client-side: Runs on your browser, (JS), can't access database.
+             eg: Validating a form, showing alert
+Server-side: Runs on a web server, (PHP, Python, Node.js, etc), has full access to database.
+             eg: Saving user info, sending emails
+
+Which HTML tags always start on a new line?
+<p>, <h1> to <h6>, <div>, <hr>, <table>, <ol>, <ul>, <li>, <pre>, <form>
+
+Which HTML tages do NOT start on a new line?
+<span>, <a>, <strong>, <b>, <i>, <em>, <img>, <input>, <label>
+
+NOTE: + has L to R associativity.
+If both operands are numbers, it adds them.
+If any operand is a string, it starts string concatenation from that point onward.
+This happens in JS and PHP.
+
+A variable without var, let or const is by default global. However, some browsers work in
+strict mode due to which such usage is restricted.
+
+For all control statements, you can omit curly braces {} only if there's a single statement.
+Same applies in C, C++, Java.
+
+Static and Dynamic memory:
+In programming, arrays can be stored using either static or dynamic memory.
+Statically Allocated Arrays:
+    Memory is allocated at compile time
+    Stored in the stack
+    The size is fixed
+    The array elements are stored in contiguous memory (all elements are placed side-by-side in the memory.
+    Faster access
+Dynamically Allocated Arrays:
+    Memory is allocated at runtime
+    Stored in the heap
+    The size can be variable, depending on user input or logic
+    In low-level languages, the array is still stored in contiguous memory
+    In high-level languages, it may or may not be contiguous, depending on implementation
+    But in some languages (like JS), the elements might be scattered in memory, and logically linked — not
+    physically next to each other.
+    Slower access
+
+Static memory: Memory allocated before program runs, stored in stack, with fixed size.
+             Pros: Fast access, auto-managed, no fragmentation.
+             Cons: Fixed size, less flexible, limited stack space.
+Dynamic memory: Memory allocated during program execution, stored in heap, with flexible size.
+             Pros: Flexible size, handles large or unknown data at runtime.
+             Cons: Slower access, needs manual management (or GC), risk of memory leaks.
+
+JS is an object-oriented programming language.
+-->
+
+<html>
+    <head>
+        <title>Telusko</title>
+    </head>
+    <body>
+
+    </body>
+</html>
+
+<!--External JS file-->
+<script src="1.js" type="text/javascript">
+</script>
+
+<!--Internal JS file-->
+<script type="text/javascript">
+
+    //Classic "Hello World!" program
+    document.write("<h5>Hello World!<h5>");
+
+    //single-line comment
+    /*Multi-line
+    comment*/
+
+    //alert function
+    /*It is a built-in function in JS that shows a popup message box to the user
+    with an OK button.
+        It pauses thr script until user clicks OK.
+        It can show only text. Not HTML or styling.
+        Used for notifications or debugging.
+    */
+    alert("<h1>Click OK</h1>");
+
+    //Associativity
+    var a=3;
+    var b=8;
+    var c=6;
+    document.write("<p>a=3, b=3, c=6</p>");
+    var result1=a+b+c;
+    document.write("<p>a+b+c="+ result1+"</p>"); //+ has left to right associativity
+    var result2="Hello"+a+b;
+    document.write("<p>'Hello'+a+b="+ result2+"</p>");
+    var result3=c+b+"Hello"+a+b;
+    document.write("<p>c+b'Hello'+a+b="+ result3+"</p>");
+/*+ has L to R associativity.
+If both operands are numbers, it adds them.
+If any operand is a string, it starts string concatenation from that point onward.
+This happens in JS and PHP.*/
+
+    //if-else
+    var x=3;
+    if(x>0){
+        if(x%2==0){
+            document.write("<h3>"+x+" is a positive even number.</h3>")
+        }else{
+            document.write("<h3>"+x+" is a positive odd number.</h3>")
+        }
+    }else if(x==0){
+        document.write("<h3>"+x+" is neither positive nor negative.</h3>")
+    }
+    else if(x<0 && x%2==0){
+        document.write("<h3>"+x+" is a negative even number.</h3>")
+    }
+    else{
+        document.write("<h3>"+x+" is a negative odd number.</h3>")
+    }
+
+    //switch case
+    /*Find day of week by accepting a number.
+    1=Sunday, 2=Monday, etc.
+    NOTE: C accepts only int type (int and char).
+    But, JS accepts number (including float),
+    string and boolean with strict equality.*/
+    var day="Monday";
+    switch(day){
+        case 1:
+            document.write("<h2>Sunday</h2>")
+            break;
+        case 2:
+            document.write("<h2>Monday</h2>")
+            break;
+        case 3:
+            document.write("<h2>Tuesday</h2>")
+            break;
+        case 4:
+            document.write("<h2>Wednesday</h2>")
+            break;
+        case 5:
+            document.write("<h2>Thursday</h2>")
+            break;
+        case 6:
+            document.write("<h2>Friday</h2>")
+            break;
+        case 7:
+            document.write("<h2>Saturday</h2>")
+            break;
+        case "Monday":
+            document.write("<h2>First day</h2>")
+            break;
+        default:
+            document.write("<h2>Invalid input!</h2>")
+            break;
+    }
+    var x="Sujaya"
+    switch(x+" Reddy"){
+        case "Sujaya Reddy":
+            document.write("<h2>That's my name.</h2>")
+            break;
+    }
+
+    //for loop (used when no. of iterations is known in advance)
+    /*NOTE: for and while loops are entry-controlled loops
+    i.e., condition is checked before each iteration begins.
+    do-while is exit-controlled loop
+    i.e., Condition is checked after executing the loop body.
+    Guaranteed to run the loop body at least once, even if the condition is initially false.*/
+    //Print table of 5
+    for(var i=1;i<=10;i++){
+        document.write("<p>5x"+i+"="+5*i+"</p>")
+    }
+    //Print first 5 even numbers: 2, 4, 6, 8, 10
+    for(var i=1;i<=5;i++){
+        document.write("<h4>"+2*i+"</h4>");
+    }
+    for(var i=2;i<=10;i+=2){
+        document.write("<p>"+i+"</p>");
+    }
+
+    //While loop
+    //Print first 5 odd numbers
+    var x=1;
+    while(x<10){
+        document.write("<h3>"+x+"</h3>");
+        x+=2;
+    }
+
+    //do-while loop (runs atleast once)
+    var x=1;
+    do{
+        document.write("<h1>Hello</h1>")
+    }while(x>5);
+    var y=6;
+    do{
+        document.write("<p>hello</p>");
+        y--;
+    }while(y>3)
+
+    //functions
+    //function to add 2 numbers and print result
+    //without function:
+    var a=5, b=6, total=a+b;
+    document.write("<h3>"+a+"+"+b+"="+total+"</h3>");
+    //with function
+    function add(a,b){
+        var total=a+b;
+        document.write("<h3>"+total+"</h3>");
+    }
+    add(2,3);
+    add("Social"," Studies");
+    add("Social",2);
+    add(2,"Social");
+   function greet(){
+        document.write("<h3>Hello ji!</h3>");
+    }
+    greet();//function call
+    //with return statement
+    function Add(a,b){
+        var total=a+b;
+        return total;
+    }
+    var output=Add(2,3);
+    document.write("<h2>"+output+"</h2>")
+
+    //Global and local scope
+    var a=8; //global variable
+    function myfunction(){
+        x=10; //A variable without var, let or const is by default global.
+        var b=7; //local variable
+        document.write("<p>"+a+"</p>"); //Inner can access outer variables
+        document.write("<p>"+b+"</p>");
+    }
+    document.write("<p>"+a+"</p>");
+    myfunction();
+    document.write("<p>"+x+"</p>");
+    
+    /*Nested scope:
+    Nested scope means when one block or function is inside another, and the
+    inner block can access variables from the outer block.
+    Variable shadowing happens when a local variable (in an inner scope) hides
+    a variable with the same name from an outer scope.*/
+
+    //Arrays:
+    //#1 method to create array:
+    var cars=["BMW", "Volvo", "Audi"];
+    cars.push(4);
+    for(var i=0;i<cars.length;i++){
+        document.write("<p>"+cars[i]+"</p>");
+    }
+    //#2 method to create array:
+    var fruits=new Array("Mango", "Apple", "Banana");
+    for(var i=0;i<fruits.length;i++){
+        document.write("<h4>"+fruits[i]+"</h4>");
+    }
+    /*Array in C: Fixed size, all elements of same type
+     Array in JS: Size not fixed, can have elements of different types*/
+
+    //Objects
+    //Function inside an object/class is called method.
+    var Car = {
+        car_brand: "Tesla",
+        car_model: "Model 3",
+        price: 35000,
+        TeslaAutoPilot: function(){
+            return "<h2>This car has Auto pilot.</h2>"
+            //(OR) document.write("<h2>This car has Auto pilot.</h2>");
+        }
+    }
+    document.write("<h3>"+Car.car_brand+"</h3>");
+    document.write("<h6>"+Car.TeslaAutoPilot()+"</h6>"); //h6 doesnt affect. It remains as h2
+    //(OR) Car.TeslaAutoPilot();
+
+    //Object constructor (basically, class)
+    function Cars(car_brand, car_model, price){
+        this.car_brand=car_brand;
+        this.car_model=car_model;
+        this.price=price;
+        this.teslaautopilot=function(){
+            document.write("<h6>This car has Auto pilot.</h6>")
+        }
+    }
+    //'new' keyword is used to create an instance (object) from a constructor function or class.
+    var c1=new Cars("Tesla", "Model 3", 35000);
+    var c2=new Cars("Mercedes", "Model P", 45000);
+    c1.teslaautopilot();
+    document.write("<p>"+c2.car_model+"</p>");
+
+    //Adding new property to constructor
+    /*In JavaScript, every function has a prototype property, and this is used
+    to define properties or methods that should be shared across all instances
+    created using that function as a constructor.*/
+    Cars.prototype.fuel_type="Electric";
+    document.write("<h4>"+c2.fuel_type+"</h4>");
+
+    //Adding new property to an instance
+    c1.color="Black";
+    document.write("<h4>"+c1.color+"</h4>");
+
+    //delete a property of an instance (not constructor)
+    delete c1.price;
+    document.write("<p>"+c1.price+"</p>");
+
+    //Adding more methods
+    Cars.prototype.drive=function(){
+        document.write("<p> Driving a "+this.car_brand+".</p>");
+    }
+    c2.drive();
+
+    //Booleans, numbers and strings can be objects (if defined with 'new' keyword.)
+    //Dates, maths and regular expressions are always objects.
+    var str1="Hello";
+    var str2=new String("Hello");
+    document.write("<h2>"+typeof(str1)+"</h2>");
+    document.write("<h2>"+typeof(str2)+"</h2>");
+</script>

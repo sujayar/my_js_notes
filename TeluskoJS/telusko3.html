@@ -1,0 +1,249 @@
+<!--Till video #35: Zoom in Zoom out effect-->
+<html>
+    <head>
+        <script>
+            function addValues(){
+                var a=document.getElementById("t1").value;
+                var b=document.getElementById("t2").value;
+                document.getElementById("op").innerHTML="Result = "+(a+b);
+                //console.log(a+b);
+                /*is a built-in JavaScript function used to print messages to the browser's console.
+                1. We use console.log() to do a trial display (internal check) before showing the
+                final output on the browser.
+                2. In above code, if you mistakenly write ab instead of a + b, VS Code won't show an error.
+                but the browser console will throw a ReferenceError because ab is treated as a
+                variable name, not a combination. It gives the exact line number where error occurs.
+                CHROME DEVTOOLS: Event Listener Breakpoints: fn+F12>sources. you'll see on the right.
+                It lets you pause JavaScript code execution when a specific event (like click, input, scroll) happens on the page.
+                I selected 'click' event under 'mouse' in that. After selecting the event, you have to perform the event yourself.
+                Like..click the button. The DevTools will automatically pause execution at the line of code handling that click.
+                It highlights that line in yellow. This is useful to track how each variable changes at every step.
+                You have 5 options from here on top. I learnt 'step'. If you continue clicking 'Step', It goes line by line.
+                Also, instead of selecting events, in the sources tab, just select the line (click on the number) and click on
+                the button (basically, run the js code). The execution will pause at that particular line and you can use 'step'
+                or 'step into' or 'step out of', etc.*/
+            }
+
+            function printMsg(){
+                document.getElementById("op2").innerHTML="5 seconds have passed.";
+            }
+            var id1;
+            function start(){
+                /*window object is the top-level object in the Browser Object Model (BOM).
+                It represents the browser window/tab where the page is loaded.
+                The document object (which is used for DOM access) is actually a property of window.
+                Timers are one of the methods of window.*/
+                id1=window.setTimeout(printMsg,5000);
+            }
+            function stop(){
+                window.clearTimeout(id1);
+            }
+
+            var id2;
+            var seconds=0;
+            function printMsg2(){
+                seconds+=1;
+                document.getElementById("op3").innerHTML=seconds+" seconds";
+            }
+            function start2(){
+                id2=window.setInterval(printMsg2,1000);
+            }
+            function stop2(){
+                window.clearInterval(id2);
+            }
+
+            //Refer below code after the 'zoom in and out with px' part to understand window.onload
+            /*var id2;
+            var seconds = 0;
+            // Immediately try to access the element (before it's loaded)
+            var op = document.getElementById("op3"); // This will be null if <script> is above <h2>
+            function printMsg2() {
+                seconds += 1;
+                op.innerHTML = seconds + " seconds"; // 💥 This line will throw error if op is null
+            }
+            function start2() {
+                id2 = window.setInterval(printMsg2, 1000);
+            }
+            function stop2() {
+                window.clearInterval(id2);
+            }*/
+
+            var opacity;
+            //opacity=1 means fully visible (opaque). opacity=0 means fully transparent.
+            var id3;
+            function fadeOut(){
+                id3=setInterval(hide,20);
+            }
+            function hide(){
+                var img=document.getElementById("img1");
+                opacity=Number(window.getComputedStyle(img).getPropertyValue("opacity"));
+                /*Why didn't we use img.style.opacity? Because it gets only the inline styles i.e., the styles we define in html like
+                style="width: 100px; opacity=0.5;". But here, we haven't defined. So, the result of img.style.opacity will be an empty
+                string "". When we say window.getComp....., it returns the actual computed style applied to the element — whether it
+                came from inline CSS, internal stylesheet, external CSS, or even browser defaults. Here, it is browser defaults.*/
+                //We use NUmber() to convert the string output to number.
+                if(opacity>0){
+                    opacity-=0.1;
+                    img.style.opacity=opacity;
+                    console.log(opacity);
+                }else{
+                    clearInterval(id3);
+                }
+            }
+            function fadeIn(){
+                id3=setInterval(show,20);
+            }
+            function show(){
+                var img=document.getElementById("img1");
+                opacity=Number(window.getComputedStyle(img).getPropertyValue("opacity"));
+                //We use NUmber() to convert the string output to number.
+                if(opacity<1){ //Check what happens when you do <=1. It'll glitch haha
+                    opacity+=0.1;
+                    img.style.opacity=opacity;
+                    console.log(opacity);
+                }else{
+                    clearInterval(id3);
+                }
+            }
+
+            var width=100;
+            var difference=2;
+            var id4;
+            function increase(){
+                id4=setInterval(zoomIn,20);
+            }
+            function zoomIn(){
+                if(width<200){
+                    width+=difference;
+                    document.getElementById("img2").style.width=width;
+                }else{
+                    clearInterval(id4);
+                }
+            }
+            function decrease(){
+                id4=setInterval(zoomOut,20);
+            }
+            function zoomOut(){
+                if(width>100){
+                    width-=difference;
+                    document.getElementById("img2").style.width=width;
+                }else{
+                    clearInterval(id4);
+                }
+            }
+            
+        window.onload=function(){
+            var id5;
+            var imag2=document.getElementById("img3");
+            var width=parseFloat(window.getComputedStyle(imag2).getPropertyValue("width"));
+            function increase2(){
+                clearInterval(id5);
+                id5=setInterval(zoomIn2,20);
+            }
+            function decrease2(){
+                clearInterval(id5);
+                id5=setInterval(zoomOut2,20);
+            }
+            function zoomIn2(){
+                if(width<200){
+                    width+=2;
+                    imag2.style.width=width+"px";
+                }else{
+                    clearInterval(id5);
+                }
+            }
+            function zoomOut2(){
+                if(width>100){
+                    width-=2;
+                    imag2.style.width=width+"px";
+                }else{
+                    clearInterval(id5);
+                }
+            }
+            window.increase2 = increase2;
+            window.decrease2 = decrease2;
+        }
+            /*Few things to note:
+            1. You give the same id for increase() and decrease().It's a good practice. Because only
+                one animation should run at a time, and sharing the ID helps you cancel the previous one
+                before starting a new one.
+            2. you need clearinterval() in increase() and decrease(). In previous heart, mouseover the
+                image and immediately mouseout. It will glitch. Because a new timer started before the old
+                one ended. So, clear a timer before starting a new one unless you specifically want
+                multiple timers running.
+                You hover in → increase2() runs → setInterval(zoomIn2, 20) → returns ID #1 → stored in id5.
+                You hover out quickly → decrease2() runs → setInterval(zoomOut2, 20) → returns ID #2 → overwrites id5.
+                ID #1 is still running zoomIn2(). ID #2 is now running zoomOut2(). So the image starts glitching — zooming in and out at the same time.
+            3. the parameter for getComputedStyle() shouldn't be in quotes. The parameter for getElementById should be in quotes.
+            4. Why use window.onload? Accessing DOM elements in JavaScript depends on when and how they are accessed.
+                See the timer program: document.getElementById("op3") // called inside a function that runs later. Access happens after the DOM is loaded.
+                var op = document.getElementById("op3"); // called immediately at page load. Access happens before the browser finishes reading <h2 id="op3">
+                NOTE 1: If I access DOM elements inside functions that run after the page loads (like on a button click, setInterval, etc.), it usually works — even if <script> is above the elements.
+                NOTE 2: If I access DOM elements immediately during page load, the HTML must be fully parsed first. Otherwise, getElementById(...) returns null, and I’ll get an error.
+                 avoid all this: 1. use window.onload 2. place script tag after body tag
+            5. Why use window.increase2 = increase2 inside window.onload? When functions are defined inside window.onload, they are
+                not globally accessible by default. To make them available to HTML inline event handlers (like onmouseover="increase2()"),
+                they must be attached to the global window object.
+            6. events can be added in 2 different ways. 1. inline (in html tag) event handlers 2. Adding event listeners in JS 
+                Inline: <button onclick="alert('Hi!')">Click Me</button>
+                In JS: element.addEventListener(event, function);
+                Volcabulary: Event handler: the function that runs when event occurs
+                             Event listener: It is the code that waits for an event to happen and then runs the event handler.
+            7. Wth is parseFloat? parseFloat() is a built-in JavaScript function that takes a string and converts it into a decimal number (a floating-point number).
+                There's also parseInt().
+            8. What is difference btween parseFloat() and Number()?
+                parseFloat() converts strings to decimal numbers. It stops at the first non-numeric character.Example: parseFloat("42px") → 42
+                Number() converts any type (string, boolean, null, etc.) to a number. It's stricter. Number("42px") → NaN, Number(true) → 1, Number(null) → 0
+            9. What's NaN? NaN stands for "Not a Number". It is a special value that means the result is not a valid number. Example: parseInt("abc") → NaN*/
+        </script>
+    </head>
+    <body>
+        <!--Debugging in JS using Chrome Dev tools-->
+        <!--Console log method-->
+        <input id="t1" type="text" placeholder="Text 1"/><br/>
+        <input id="t2" type="text" placeholder="Text 2"/>
+        <button onclick="addValues()" id="btnAdd">Add</button>
+        <h2 id="op">Result = </h2>
+
+        <!--Timing functions-->
+        <!--1. setTimeout() allows you to execute statements ONCE after an interval.
+                setTimeout(fn, delay)..fn: function to run, delay: time in ms
+            2. clearTimeout() method clears a timer set with the setTimeout() method.
+                clearTimeout(id)..cancels a setTimeout using its id.
+            3. setInterval() allows you to execute statements REPEATEDLY after an interval.
+                setInterval(fn, delay)
+            4. clearInterval() method clears a timer set with the setInterval() method.
+                clearInterval(id)
+        Say, on clicking a button, you want to execute a function. But, with a 5 seconds delay.
+        Link the button to function1. function1 has setTimeout() called with the 'function that you
+        want to execute' and the 'delay' as parameters. So, your function executes with 5 seconds delay.
+        Now, if you want a stop button that will stop the timer and hence stop the function, link the
+        button to a function2. function 2 has the id of the set timer as parameter and stops it.-->
+        <br/><br/>
+        <button onclick="start()" id="btnAdd">Start</button>
+        <h2 id="op2">Some Text</h2>
+        <button onclick="stop()" id="btnStop">Stop</button>
+
+        <!--Creating a timer using setInterval()-->
+        <br/><br/>
+        <button onclick="start2()" id="btnAdd2">Start</button>
+        <h2 id="op3">Some Text</h2>
+        <button onclick="stop2()" id="btnStop2">Stop</button>
+
+        <!--Fade in, Fade out animations-->
+        <br/><br/><br/>
+        <button onclick="fadeOut()" id="btnAdd3">Fade Out</button><br/>
+        <img id="img1" src="../imgs/candycrush.png" width="250px"/><br/>
+        <button onclick="fadeIn()" id="btnStop3">Fade In</button>
+
+        <!--Zoom in and Zoom out-->
+        <br/><br/>
+        <img onmouseover="increase()" onmouseout="decrease()" id="img2" src="../imgs/heart.jpg" width="100"/>
+
+        <!--Zoom in and Zoom out with px-->
+        <br/><br/>
+        <img onmouseover="increase2()" onmouseout="decrease2()" id="img3" src="../imgs/candycrush.png" width="100px">
+
+
+    </body>
+</html>

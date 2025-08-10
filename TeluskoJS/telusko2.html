@@ -1,0 +1,283 @@
+<!--Till video #31: email validation-->
+<html>
+    <head>
+        <title>Hello</title>
+        <script>
+    function buttonClick(){
+        //alert("Button clicked.");
+        document.getElementById("heading2").innerHTML="Hey, how are yaaaa?"; //innerHTML is for string text
+    }
+    function fn1(){
+        str1=document.getElementById("text1").value; //value is for text entered in textbox
+        str2=document.getElementById("text2").value;
+        if (str1==str2){
+            alert("Username and password are the same.");
+        }else{
+            alert("Username and password are not the same.");
+        }
+    }
+    function fn2(){
+        var rd1=document.getElementById("rd1");
+        var rd2=document.getElementById("rd2");
+        if(rd1.checked==true)
+            alert("Selected channel: "+rd1.value);
+        else if(rd2.checked==true)
+            alert("Selected channel: "+rd2.value);
+        else
+            alert("No channel selected.");
+    }
+    function fn3(){
+        var dropdown=document.getElementById("selectbox");
+        alert("Selected channel: "+dropdown.options[dropdown.selectedIndex].value)
+        //you can simply use dropdown.value instead of dropdown.options[dropdown.selectedIndex].value
+        /*But, if you want to access the text that is visible to the user and not the value,
+        you have to do dropdown.options[dropdown.selectedIndex].text*/
+    }
+    function changeStyling1(){
+        var para=document.getElementsByTagName("p"); //Not getElementByTagName. There's an 's'
+        //Here, variable para is an array.
+        para[0].style.fontSize=25;
+        para[1].style.color="red";
+        para[2].style.fontWeight="bold";
+        para[3].style.fontStyle="Italic";
+        para[4].style.backgroundColor="#ADD8E6";
+    }
+    function forLoop(){
+        var para=document.getElementsByTagName("p");
+        for(var i=0;i<para.length;i++){
+            para[i].style.fontSize=30;
+        }
+    }
+    function changeStyling2(){
+        var element=document.getElementsByClassName("mypara");
+        for(var x=0;x<element.length;x++){
+            element[x].style.color="red";
+        }
+    }
+    function setNewImage(){
+        var img=document.getElementById("img1");
+        img.src="imgs/pennywise.png";
+        img.style.width="170px"
+    }
+    function setOldImage(){
+        //alert(); to check functioning 
+        document.getElementById("img1").src="../imgs/candycrush.png";
+    }
+    function validate1(){
+        var username=document.getElementById("uname1");
+        var password=document.getElementById("pass1");
+        if(username.value.trim()==""||password.value.trim()==""){
+            alert("No blank values allowed.");
+            return false;
+        }else{
+            return true;
+        }
+    }
+    function validate2(){
+        var un=document.getElementById("uname2");
+        var pa=document.getElementById("pass2");
+        if(un.value.trim()==""){
+            alert("Blank username.");
+            un.style.border="3px solid red"; //"width style color" styles can be solid, dotted, dashed, double, none
+            document.getElementById("lbluser").style.visibility="visible";
+            return false;
+        }else if(pa.value.trim()==""){
+            alert("Blank password.");
+            document.getElementById("lblpass").style.visibility="visible";
+            return false;
+        }else if(pa.value.trim().length<5){
+            alert("Password should have more than 5 characters.");
+            return false;
+        }else{
+            return true;
+        }
+    }
+    /*without trim(), it'll consider even spaces and proceed to show message page.
+    To avoid that, trim() is used. It removes all the blank spaces and checks.*/
+    
+    function validate3(){
+        var username=document.getElementById("uname3").value;
+        //Regular expressions are treated as objects in JS as they have their methods.
+        var regx=/[a-f][^6-9]0[^ab]/i; //'i' makes it case insesitive. which means it detects 'e00' as well.
+        //Alternate way: regx=new RegExp("E00","i") It is object-oriented way. RegExp is a constructor.
+        //[efg] means that the first character can be e or f or g.
+        //[a-f] gives a range. So, first character can be any among a,b,c,d,e,f.
+        // /[a-f]00/i is equivalent to /[a-f A-F]00/
+        // [^ab] means anything except a and b
+        //[a.b] means . can be anything. a#b is also valid.
+        if(regx.test(username)){ //test() will return true if E00 is present in input. Else, false.
+            alert("Valid Username.")
+            document.getElementById("lbluser2").style.visibility="hidden";
+        }else{
+            alert("Invalid Username.")
+            document.getElementById("lbluser2").style.visibility="visible";
+        }
+    }
+
+    /* \d = match any digit (0-9)
+       \w = match any word character (a-z, A-Z, 0-9 and _)
+       \s = match whitespace character (eg: spaces and tabs)
+       \t = match a tab only*/
+    function validate4(){
+        var text=document.getElementById("ph").value;
+        var regx=/^[7-9]\d{9}$/;
+        //{9} means 9 times i.e., any digit 9 times. It can also be a range. {2-9} means min 2 and max 9 times.
+        //+ means 1 or more. [a-z A-Z]+ means one or more letters.
+        //^ marks start. $ marks end. These ensure the entire string must match the pattern (not just a part of it).
+        //^ and $ need not be used together.
+        if(regx.test(text)){
+            document.getElementById("lbltext").innerHTML="Valid";
+            /*innerHTML is dangerous. innerHTML and innerText can be both used for same purpose.
+            innerText: Adds plain text. Ignores HTML tags. ✅ Safe from injection.
+            innerHTML: Adds HTML. Interprets tags. ⚠️ Can run scripts (unsafe if from user).
+            let msg = "<scr ipt>alert('You are hacked!')</scr ipt>";
+            element.innerText = msg;  // Shows the script as text
+            element.innerHTML = msg;  // Runs the alert ⚠️
+            Use innerText when showing user input. Use innerText when showing user input.*/
+            document.getElementById("lbltext").style.visibility="visible";
+            document.getElementById("lbltext").style.color="green";
+        }else{
+            document.getElementById("lbltext").innerHTML="Invalid";
+            document.getElementById("lbltext").style.visibility="visible";
+            document.getElementById("lbltext").style.color="red";
+        }
+    }
+    function validate5(){
+        var text=document.getElementById("em").value;
+        var regx=/^([a-zA-Z0-9\.-]+)@([a-zA-Z0-9-]+)\.([a-z]{2,8})(\.[a-z]{2,8})?$/; //? makes that part optional.
+        /*NOTE: In [], if you give a space, it means that space is allowed. So, don't give space between ranges.
+        since space is not used in mail id.*/
+        if(regx.test(text)){
+            document.getElementById("l").innerHTML="Valid";
+            document.getElementById("l").style.visibility="visible";
+            document.getElementById("l").style.color="green";
+        }else{
+            document.getElementById("l").innerHTML="Invalid";
+            document.getElementById("l").style.visibility="visible";
+            document.getElementById("l").style.color="red";
+        }
+    }
+    /*Email id is like this:
+    (your name)@(domail).(extension)(.extension) The second extension is optional.
+    (your name) can have any letters, numbers, dot and hyphen.
+    (domain) can have any letters, numbers and hyphen.
+    extension can have only small letters.
+    Last extension should have a dot and then any letter.
+    We divide the reg exp into 4 parts using ().*/
+</script>
+    </head>
+    <body>
+
+        <!--button-->
+        <button onclick="buttonClick();">Click Me</button>
+        <h2 id="heading2">Some random text</h2>
+
+        <!--textbox-->
+        <input id="text1" placeholder="Enter username" required/>
+        <br/>
+        <input id="text2" type="password" placeholder="Enter password" required/>
+        <br/>
+        <button id="btn1" onclick="fn1()">Click Me</button>
+
+        <!--radio button-->
+        <!--'id' is used to uniquely identify an element.
+        'name' is used to group elements.
+        If a common 'name' is given, then only one button of them can be selected.
+        Else, multiple-selection can be done.
+        'value' is the text sent to the server if this option is selected. And this is text printed for .value-->
+        <br/><br/>
+        <input id="rd1" name="Grp1" type="radio" value="SS">Simple Snippets</input><br/>
+        <input id="rd2" name="Grp1" type="radio" value="TL">Telusko Learning</input><br/>
+        <button id="btn2" onclick="fn2()">Click Me</button>
+        <!--input is a self closing tag. It doesn't have a closing tag.
+        So, correct code:
+        <input id="rd1" name="Grp1" type="radio" value="SS"><label for="rd1">Simple Snippets</label><br/>
+        <input id="rd2" name="Grp1" type="radio" value="TL"><label for="rd2">Telusko Learning</label><br/>-->
+
+        <!--select box-->
+        <br/><br/>
+        <select id="selectbox">
+            <option value="SS">Simple Snippets</option>
+            <option value="TL">Telusko Learnings</option>
+            <option value="CWH">Coding With Harry</option>
+        </select>
+        <br/>
+        <button id="btn3" onclick="fn3()">Click Me</button>
+
+        <!--getElementsByTagName-->
+        <!--Note: You can't give same id to 2 elements. Each element should have unique id.-->
+        <br/><br/>
+        <p>This is paragraph 1.</p>
+        <p>This is paragraph 2.</p>
+        <p>This is paragraph 3.</p>
+        <p>This is paragraph 4.</p>
+        <p>This is paragraph 5.</p>
+        <button onclick="changeStyling1()">Click Me</button>
+        <br/><button onclick="forLoop()">Click Me</button>
+
+        <!--getElementByClassName-->
+        <!--Use id when only one element needs that style or script.
+         Use class when multiple elements share same style/behavior.-->
+        <br/><br/>
+        <p class="mypara">This is paragraph 1.</p>
+        <p>This is paragraph 2.</p>
+        <p class="mypara">This is paragraph 3.</p>
+        <p>This is paragraph 4.</p>
+        <p class="mypara">This is paragraph 5.</p>
+        <button onclick="changeStyling2()">Click Me</button>
+
+        <!--mouseover and mouseout events-->
+        <br/><br/>
+        <img id="img1" onmouseover="setNewImage()" onmouseout="setOldImage()" src="../imgs/candycrush.png" width="170"/>
+
+        <!--Form validation-->
+        <!--If the username and password fields are blank, we should stop the submission.
+        Else, we can proceed. So, we use onsubmit-->
+        <br/><br/>
+        <form onsubmit="return validate1()" action="message.html">
+            <input id="uname1" placeholder="Username" type="text"/><br/>
+            <input id="pass1" placeholder="Password" type="password"/><br/>
+            <button type="submit">Submit</button>
+        </form>
+        <!--If you put onclick="validate()" in button tag, then clicking the button does
+        2 things: runs validate() i.e., shows alert and then shows message.html page.
+        You want the message page to show only if username and password are entered. Otherwise,
+        there should be only alert. So, there is a true-false situation for the form.
+        So, you put onsubmit="return validate()" in the form tag. It will run the validate
+        function when you click submit. If function returns true, it will submit. Else,
+        submission is cancelled. And JS returns false when inputs are blank.-->
+        <!--Background story:
+        Browser sees a form with some action. When we hit submit, it collects all input data
+        from the form and sends it to the page given in action.
+        If onsubmit is there, it will process this first after we click submit.
+        If the function in onsubmit returns true, it continues submission. Else, cancels.-->
+
+        <br/>
+        <form onsubmit="return validate2()" action="message.html">
+            <input id="uname2" placeholder="Username" type="text"/>
+            <label id="lbluser" style="color: red; visibility: hidden;">Invalid</label><br/>
+            <input id="pass2" placeholder="Password" type="password"/>
+            <label id="lblpass" style="color:red; visibility: hidden;">Invalid</label> <br/>
+            <button type="submit">Submit</button>
+        </form>
+
+        <!--Regular expressions are used to perform powerful pattern-matching and
+        search-and -replace functions on text.-->
+        <form action="message.html">
+            <input id="uname3" placeholder="Username" type="text"/><br/>
+            <label id="lbluser2" style="color:red; visibility:hidden;">Invalid Username</label><br/>
+            <button onclick="validate3()" type="button">Submit</button>
+        </form>
+
+        <!--Mobile number validation-->
+        <input id="ph" placeholder="Enter Phone number." type="text"/><br/>
+        <label id="lbltext" style="visibility:hidden;">Invalid</label><br/>
+        <button onclick="validate4()" type="button">Submit</button>
+
+        <!--Email validation-->
+        <br/><br/>
+        <input id="em" placeholder="Email"/><br/>
+        <label id="l" style="visibility:hidden;">Invalid</label><br/>
+        <button onclick="validate5()" type="button">Submit</button>
+    </body>
+</html>

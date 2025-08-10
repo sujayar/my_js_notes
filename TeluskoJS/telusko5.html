@@ -1,0 +1,39 @@
+<!--jQuery UI-->
+<!--jQuery UI is a powerful JS library built on top of jQuery JS library.
+UI stands for User Interface. It is a set of plug-ins for jQuery that adds
+new functionalities to the jQuery core library. It's a free and open source software.
+jQuery is built on top of jQuery. So, if you want to use jQuery UI, you must include jQuery too.
+What does jQuery UI provide extra?
+1. Interactions: Draggable, droppable, resisable, selectable, sortable
+2. widgets: Accordion, Autocomplete, Button, Checkboxradio, Datepicker, etc
+3. More effects: Add class, color animation, easing, etc
+4. Utilities
+5. Menus & Navigation bars, etc-->
+
+<html>
+    <head>
+        <title>jQueryUI</title>
+        <link rel="stylesheet" href="../css/telusko5.css">
+        <link rel="stylesheet" href="../jqueryui/jquery-ui.css">
+        <link rel="stylesheet" href="../jqueryui/jquery-ui.structure.css">
+        <link rel="stylesheet" href="../jqueryui/jquery-ui.theme.css">
+    </head>
+    <body>
+        <div id="mydiv">
+            <input id="dateinput" placeholder="Click to select date" type="text"/>
+        </div>
+    </body>
+    <script src="../jquery/jquery.js" type="text/javascript"></script>
+    <script src="../jqueryui/jquery-ui.js" type="text/javascript"></script>
+    <!--jquery-ui.js = full readable version (for learning or debugging).
+    jquery-ui.min.js = minified version (smaller, faster to load)
+    Use only one – usually the .min.js in production for better performance-->
+
+    <script>
+        $(document).ready(function(){
+            $("#dateinput").datepicker({   //You can give key-value pairs as arguments.
+                numberOfMonths:2
+            });
+        })
+    </script>
+</html>
