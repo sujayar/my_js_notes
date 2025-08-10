@@ -1,0 +1,92 @@
+<html>
+    <head>
+        <title>TestPage</title>
+        <script>
+            function fn1(){
+                var text1=document.getElementById("txt1");
+                var text2=document.getElementById("txt2");
+                if(text1.value.trim()==""||text2.value.trim()==""){
+                    alert("Blank fields not allowed.")
+                }else if(text1.value==text2.value){
+                    alert("Match found!")
+                }else{
+                    alert("Inputs are different.")
+                }
+            }
+            function fn2(){
+                var txt=document.getElementById("txt3").value;
+                var count=document.getElementById("count1");
+                var lbl=document.getElementById("lbl1");
+                if(txt.length>0){
+                    count.innerText=txt.length;
+                    lbl.style.visibility="visible";
+                }else{
+                    lbl.style.visibility="hidden";
+                }
+            }
+            var isBlue=true;
+            function fn3(){
+                var box=document.getElementById("mybox");
+                if (isBlue){
+                    box.style.backgroundColor="lightblue";
+                }else{
+                    box.style.backgroundColor="lightgreen";
+                }
+                //boolean toogle. I love it!
+                isBlue=!isBlue;
+            }
+            function fn4(){
+                var rd=document.getElementById("rd1");
+                if(rd.checked){
+                    return true;
+                }
+                alert("Please agree to the terms before submitting.")
+                return false;
+            }
+            function fn5(){
+                var dropdown=document.getElementById("dropdown");
+                var txt=document.getElementById("txt5");
+                var change=document.getElementById("change");
+                change.innerText=dropdown.value;
+                txt.style.visibility="visible";
+            }
+        </script>
+    </head>
+    <body>
+        <!--Based on input in 2 input boxes, give alert.-->
+        <!--New: nothing-->
+        <input id="txt1" placeholder="Enter anything."/><br/>
+        <input id="txt2" placeholder="Enter anything."/><br/>
+        <button onclick="fn1()">Click Me</button>
+
+        <!--Live character counter-->
+        <!--New: span-->
+        <br/><br/>
+        <input oninput="fn2()" id="txt3" placeholder="Enter anything."/>
+        <label id="lbl1" style="visibility:hidden;"> Characters: <span id="count1">0</span></label>
+
+        <!--Toggle between light blue and light green-->
+        <!--New: Boolean toggle-->
+        <br/><br/>
+        <div id="mybox" style="width:200px; height:100px; border:2px solid black;">Box</div>
+        <button onclick="fn3()" id="btn1">Click Me</button>
+
+        <!--Disable Submit if Checkbox Not Checked-->
+        <!--New: Nothing-->
+        <br/><br/>
+        <form onsubmit="return fn4()" action="message.html">
+            <input id="rd1" type="radio"/><label id="lbl2">I agree to the terms.</label>
+            <br/><button id="btn2" type="submit">Submit</button>
+        </form>
+
+        <!--Dropdown Selection to Heading-->
+        <!--New: onchange property of selectbox-->
+        <select id="dropdown" onchange="fn5()">
+            <option value="Water">H2O</option>
+            <option value="Hydrochloric Acid">HCl</option>
+            <option value="Cyanide">HCN</option>
+        </select>
+        <h2 id="txt5" style="visibility:hidden;">You selected: <span id="change">hello</span>.</h2>
+    </body>
+</html>
+
